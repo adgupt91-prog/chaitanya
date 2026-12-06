@@ -70,7 +70,28 @@ footer b{color:var(--gold)}
 .toast.show{opacity:1}
 .bl{display:inline-block;background:var(--maroon);color:#fff;font-size:12px;font-weight:600;border-radius:12px;padding:2px 10px;margin-bottom:10px}
 .box.hi{font-family:'Noto Sans Devanagari','Poppins',sans-serif}
+
+/* reviews */
+.rev-tools{display:flex;gap:8px;margin-bottom:12px}
+.rev-tools select,.rev-tools input{flex:1;min-width:0;padding:10px 12px;border:1.5px solid #e6d3bd;border-radius:10px;font:14px inherit;font-family:inherit;background:#fffdf9;color:var(--ink)}
+.rev-tools select:focus,.rev-tools input:focus{outline:none;border-color:var(--saffron)}
+.rev-grid{display:grid;gap:12px}
+.rev-card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 3px 12px rgba(90,20,20,.08);border-top:3px solid var(--gold)}
+.rev-head{display:flex;align-items:center;gap:11px}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--maroon);color:var(--gold);display:grid;place-items:center;font-weight:700;font-size:17px;flex:none}
+.rev-who{min-width:0}
+.rev-who b{font-size:14.5px;color:var(--maroon2);display:block;line-height:1.3}
+.rev-who small{color:var(--muted);font-size:12px}
+.stars{color:var(--gold);font-size:13px;letter-spacing:2px;margin-left:auto;flex:none;white-space:nowrap}
+.rev-text{font-size:14px;color:#3d2a1e;margin-top:9px}
+.rev-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.rev-svc{font-size:11.5px;font-weight:600;color:#fff;background:var(--saffron);border-radius:12px;padding:2px 10px}
+.rev-date{font-size:11.5px;color:var(--muted)}
+.rev-more{display:block;margin:16px auto 0;background:#fff;color:var(--maroon);border:1.5px solid var(--maroon);border-radius:12px;padding:10px 24px;font:600 14px inherit;font-family:inherit;cursor:pointer}
+.rev-more:hover{background:var(--maroon);color:#fff}
+.rev-count{text-align:center;font-size:12.5px;color:var(--muted);margin-top:8px}
 </style>
+<base target="_blank">
 </head>
 <body>
 
@@ -158,6 +179,18 @@ footer b{color:var(--gold)}
   </div>
 </section>
 
+
+<section id="reviews">
+  <h2>Client Reviews</h2>
+  <div class="rev-tools">
+    <select id="revSvc" aria-label="Filter by service"><option value="">All Services</option></select>
+    <input id="revSearch" type="search" placeholder="Search reviews…" aria-label="Search reviews">
+  </div>
+  <div class="rev-grid" id="revGrid"></div>
+  <button class="rev-more" id="revMore" type="button">Load more reviews</button>
+  <div class="rev-count" id="revCount"></div>
+</section>
+
 <footer>
   <div><b>Pt. Chaitanya Kaushik</b></div>
   <div>Vedic Astrology Expert &amp; Life Coach</div>
@@ -168,6 +201,7 @@ footer b{color:var(--gold)}
 <a class="fab js-wa" data-msg="general" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1a17 17 0 0 1-1.8-.7 13.6 13.6 0 0 1-5.2-4.6c-.4-.5-1.2-1.7-1.2-3.2s.8-2.3 1.1-2.6c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.5.5c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.5z"/></svg></a>
 <div class="toast" id="toast"></div>
 
+<script src="reviews.js"></script>
 <script>
 const WA='918744952806';
 const SERVICES=[['🪐','Kundli Analysis'],['💍','Marriage Compatibility'],['❤️','Love & Relationship Guidance'],['💼','Career & Job Guidance'],['📈','Business Growth Astrology'],['💰','Financial Problem Solution'],['💎','Gemstone Consultation'],['🏠','Vastu Shastra Consultation'],['⏳','Dasha & Transit Analysis'],['🌿','Health & Life Guidance']];
@@ -189,6 +223,32 @@ function sendEnquiry(e){
   window.open(wa(m),'_blank');
 }
 document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* reviews */
+const REV_SVC_ALIAS={'Gemstone Consult':'Gemstone Consultation','Vastu Consult':'Vastu Shastra Consultation','Compatibility':'Marriage Compatibility'};
+const revSvc=s=>s?(REV_SVC_ALIAS[s]||s):'General Consultation';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PAGE=12;let revShown=PAGE,revFilter='';
+const revSvcSel=document.getElementById('revSvc');
+[...new Set(REVIEWS.map(r=>revSvc(r.service)))].sort().forEach(s=>{const o=document.createElement('option');o.value=o.textContent=s;revSvcSel.appendChild(o)});
+function revList(){const q=document.getElementById('revSearch').value.trim().toLowerCase();
+ return REVIEWS.filter(r=>{if(revFilter&&revSvc(r.service)!==revFilter)return false;
+  if(!q)return true;
+  return (r.name+' '+r.city+' '+r.service+' '+r.review).toLowerCase().includes(q)});}
+function revRender(){
+ const list=revList(),grid=document.getElementById('revGrid');
+ grid.innerHTML=list.slice(0,revShown).map(r=>{
+  const ini=esc(r.name.trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase());
+  const d=r.date?new Date(r.date+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'';
+  return `<div class="rev-card"><div class="rev-head"><span class="avatar">${ini}</span><div class="rev-who"><b>${esc(r.name)}</b><small>${esc(r.city)}</small></div><span class="stars" title="5 out of 5">★★★★★</span></div><div class="rev-text">${esc(r.review)}</div><div class="rev-meta"><span class="rev-svc">${esc(revSvc(r.service))}</span>${d?`<span class="rev-date">${d}</span>`:''}</div></div>`}).join('');
+ document.getElementById('revMore').style.display=revShown<list.length?'block':'none';
+ document.getElementById('revCount').textContent=list.length?`Showing ${Math.min(revShown,list.length)} of ${list.length} reviews`:'No reviews match your search';}
+function revMore(){revShown+=24;revRender()}
+document.getElementById('revMore').addEventListener('click',revMore);
+revSvcSel.addEventListener('change',e=>{revFilter=e.target.value;revShown=PAGE;revRender()});
+document.getElementById('revSearch').addEventListener('input',()=>{revShown=PAGE;revRender()});
+revRender();
+
 </script>
 </body>
 </html>
