@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,12 +17,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:'Poppins','Noto Sans Devanagari',sans-serif;background:#f3e6d3;color:var(--ink);line-height:1.6}
-body.hi{font-family:'Noto Sans Devanagari','Poppins',sans-serif}
 .card{max-width:520px;margin:0 auto;background:var(--cream);min-height:100vh;box-shadow:0 0 40px rgba(90,20,20,.18);overflow:hidden}
-/* language toggle */
-.lang{position:fixed;top:12px;right:max(12px,calc(50% - 248px));z-index:20;display:flex;background:rgba(255,255,255,.92);border-radius:30px;padding:3px;box-shadow:0 2px 10px rgba(0,0,0,.2)}
-.lang button{border:0;background:none;padding:6px 13px;border-radius:30px;font:600 13px 'Poppins','Noto Sans Devanagari';color:var(--maroon);cursor:pointer}
-.lang button.on{background:var(--maroon);color:#fff}
 /* hero */
 .hero{position:relative;background:radial-gradient(circle at 50% 0%,#b8452b 0%,var(--maroon) 45%,var(--maroon2) 100%);color:#fff;text-align:center;padding:64px 20px 34px}
 .hero:before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='1.4' fill='%23f7d58a' opacity='.35'/%3E%3Ccircle cx='5' cy='12' r='.9' fill='%23fff' opacity='.3'/%3E%3C/svg%3E");pointer-events:none}
@@ -73,95 +68,99 @@ footer b{color:var(--gold)}
 .fab svg{width:30px;height:30px;fill:#fff}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#222;color:#fff;padding:8px 16px;border-radius:20px;font-size:13px;opacity:0;transition:.3s;pointer-events:none;z-index:30}
 .toast.show{opacity:1}
-[data-en]{}
+.bl{display:inline-block;background:var(--maroon);color:#fff;font-size:12px;font-weight:600;border-radius:12px;padding:2px 10px;margin-bottom:10px}
+.box.hi{font-family:'Noto Sans Devanagari','Poppins',sans-serif}
 </style>
 </head>
-<body class="hi">
+<body>
 
-<div class="lang"><button id="bHi" class="on" onclick="setLang('hi')">हिंदी</button><button id="bEn" onclick="setLang('en')">English</button></div>
 
 <div class="card">
 
 <header class="hero">
   <div class="om">ॐ</div>
   <img class="photo" src="assets/profile.jpg" alt="Pt. Chaitanya Kaushik">
-  <h1 data-hi="पं. चैतन्य कौशिक" data-en="Pt. Chaitanya Kaushik">पं. चैतन्य कौशिक</h1>
-  <div class="role" data-hi="वैदिक ज्योतिष विशेषज्ञ एवं लाइफ कोच" data-en="Vedic Astrology Expert &amp; Life Coach">वैदिक ज्योतिष विशेषज्ञ एवं लाइफ कोच</div>
-  <div class="tag" data-hi="कुंडली • विवाह मिलान • करियर मार्गदर्शन" data-en="Kundli • Marriage Matching • Career Guidance">कुंडली • विवाह मिलान • करियर मार्गदर्शन</div>
+  <h1>Pt. Chaitanya Kaushik</h1>
+  <div class="role">Vedic Astrology Expert &amp; Life Coach</div>
+  <div class="tag">Kundli • Marriage Matching • Career Guidance</div>
   <div class="badges">
-    <span data-hi="40+ वर्षों का अनुभव" data-en="40+ Years Experience">40+ वर्षों का अनुभव</span>
-    <span data-hi="हज़ारों संतुष्ट जातक" data-en="Thousands Guided">हज़ारों संतुष्ट जातक</span>
+    <span>40+ Years Experience</span>
+    <span>Thousands Guided</span>
   </div>
 </header>
 
 <nav class="actions">
-  <a href="tel:+918744952806"><span class="ic c1"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span><span data-hi="कॉल" data-en="Call">कॉल</span></a>
-  <a id="waTop" href="#" target="_blank" rel="noopener"><span class="ic c2"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1a17 17 0 0 1-1.8-.7 13.6 13.6 0 0 1-5.2-4.6c-.4-.5-1.2-1.7-1.2-3.2s.8-2.3 1.1-2.6c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.5.5c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.5z"/></svg></span><span data-hi="व्हाट्सऐप" data-en="WhatsApp">व्हाट्सऐप</span></a>
-  <a href="mailto:chaitanya.astrologer@gmail.com"><span class="ic c3"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg></span><span data-hi="ईमेल" data-en="Email">ईमेल</span></a>
-  <a href="#" onclick="shareCard();return false"><span class="ic c4"><svg viewBox="0 0 24 24"><path d="M18 16a3 3 0 0 0-2.1.9l-7-4.1a3 3 0 0 0 0-1.6l7-4A3 3 0 1 0 15 5l.1.8-7 4a3 3 0 1 0 0 4.4l7 4.1-.1.7a3 3 0 1 0 3-3z"/></svg></span><span data-hi="शेयर" data-en="Share">शेयर</span></a>
+  <a href="tel:+918744952806"><span class="ic c1"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span><span>Call</span></a>
+  <a id="waTop" href="#" target="_blank" rel="noopener"><span class="ic c2"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1a17 17 0 0 1-1.8-.7 13.6 13.6 0 0 1-5.2-4.6c-.4-.5-1.2-1.7-1.2-3.2s.8-2.3 1.1-2.6c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.5.5c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.5z"/></svg></span><span>WhatsApp</span></a>
+  <a href="mailto:chaitanya.astrologer@gmail.com"><span class="ic c3"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg></span><span>Email</span></a>
+  <a href="#" onclick="shareCard();return false"><span class="ic c4"><svg viewBox="0 0 24 24"><path d="M18 16a3 3 0 0 0-2.1.9l-7-4.1a3 3 0 0 0 0-1.6l7-4A3 3 0 1 0 15 5l.1.8-7 4a3 3 0 1 0 0 4.4l7 4.1-.1.7a3 3 0 1 0 3-3z"/></svg></span><span>Share</span></a>
 </nav>
 
 <div class="btnrow">
-  <a class="btn b-main" href="assets/chaitanya-kaushik.vcf" download><svg viewBox="0 0 24 24"><path d="M15 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2zm9 4c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z"/></svg><span data-hi="कॉन्टैक्ट सेव करें" data-en="Save Contact">कॉन्टैक्ट सेव करें</span></a>
-  <a class="btn b-alt" href="#pay"><svg viewBox="0 0 24 24"><path d="M3 11h8V3H3zm2-6h4v4H5zm8-2v8h8V3zm6 6h-4V5h4zM3 21h8v-8H3zm2-6h4v4H5zm13 0h-2v2h2v2h-2v2h2v-2h2v2h1v-4h-3zm-5-2h2v2h-2zm0 4h2v4h-2z"/></svg><span data-hi="भुगतान करें" data-en="Pay Now">भुगतान करें</span></a>
+  <a class="btn b-main" href="assets/chaitanya-kaushik.vcf" download><svg viewBox="0 0 24 24"><path d="M15 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2zm9 4c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z"/></svg><span>Save Contact</span></a>
+  <a class="btn b-alt" href="#pay"><svg viewBox="0 0 24 24"><path d="M3 11h8V3H3zm2-6h4v4H5zm8-2v8h8V3zm6 6h-4V5h4zM3 21h8v-8H3zm2-6h4v4H5zm13 0h-2v2h2v2h-2v2h2v-2h2v2h1v-4h-3zm-5-2h2v2h-2zm0 4h2v4h-2z"/></svg><span>Pay Now</span></a>
 </div>
 
 <section id="about">
-  <h2 data-hi="मेरे बारे में" data-en="About Me">मेरे बारे में</h2>
+  <h2>About Me</h2>
   <div class="box">
-    <p data-hi="पिछले 40 सालों से मैं वैदिक ज्योतिष के गहरे ज्ञान का उपयोग कर रहा हूँ, ताकि आपको अपने जीवन के मकसद, आपकी खूबियों और आगे बढ़ने के मौकों को समझने में मदद कर सकूँ। आपकी कुंडली (जन्मपत्री) का बारीकी से विश्लेषण करके, मैं आपको रिश्तों, करियर और जीवन के बड़े पड़ावों के बारे में पूरी स्पष्टता देता हूँ।"
-       data-en="For the past 40 years, I have been using the deep knowledge of Vedic astrology to help people understand their life's purpose, their strengths and their opportunities for growth. Through a detailed analysis of your Kundli (birth chart), I give you complete clarity about relationships, career and the major transitions of life.">पिछले 40 सालों से मैं वैदिक ज्योतिष के गहरे ज्ञान का उपयोग कर रहा हूँ, ताकि आपको अपने जीवन के मकसद, आपकी खूबियों और आगे बढ़ने के मौकों को समझने में मदद कर सकूँ। आपकी कुंडली (जन्मपत्री) का बारीकी से विश्लेषण करके, मैं आपको रिश्तों, करियर और जीवन के बड़े पड़ावों के बारे में पूरी स्पष्टता देता हूँ।</p>
-    <p data-hi="मेरी खास विशेषज्ञता इसमें है कि मैं आपको कुंडली विश्लेषण, रिश्तों की अनुकूलता और करियर मार्गदर्शन के ज़रिए सही और महत्वपूर्ण फैसले लेने में सहायता करूँ। दशा और गोचर विश्लेषण में मेरी गहरी समझ यह पक्का करती है कि आप हर बड़ा निर्णय सही समय पर, पूरे आत्मविश्वास और सटीकता के साथ लें।"
-       data-en="My special expertise lies in helping you make the right and important decisions through Kundli analysis, relationship compatibility and career guidance. My deep understanding of Dasha and Gochar (planetary transit) analysis ensures that you take every major decision at the right time, with full confidence and precision.">मेरी खास विशेषज्ञता इसमें है कि मैं आपको कुंडली विश्लेषण, रिश्तों की अनुकूलता और करियर मार्गदर्शन के ज़रिए सही और महत्वपूर्ण फैसले लेने में सहायता करूँ। दशा और गोचर विश्लेषण में मेरी गहरी समझ यह पक्का करती है कि आप हर बड़ा निर्णय सही समय पर, पूरे आत्मविश्वास और सटीकता के साथ लें।</p>
-    <p data-hi="हज़ारों लोगों के साथ काम करते हुए, मैंने उन्हें उनकी सच्ची क्षमताओं को पहचानने और उनके जीवन में संतुलन और ज्ञान लाने में मदद की है। आइए, साथ मिलकर सितारों में छिपे ज्ञान को उजागर करें और आपको सफलता की राह पर आगे बढ़ाएँ!"
-       data-en="Having worked with thousands of people, I have helped them recognise their true potential and bring balance and wisdom into their lives. Come, let us together uncover the wisdom hidden in the stars and move you forward on the path to success!">हज़ारों लोगों के साथ काम करते हुए, मैंने उन्हें उनकी सच्ची क्षमताओं को पहचानने और उनके जीवन में संतुलन और ज्ञान लाने में मदद की है। आइए, साथ मिलकर सितारों में छिपे ज्ञान को उजागर करें और आपको सफलता की राह पर आगे बढ़ाएँ!</p>
+    <div class="bl">English</div>
+    <p>For the past 40 years, I have been using the deep knowledge of Vedic astrology to help people understand their life's purpose, their strengths and their opportunities for growth. Through a detailed analysis of your Kundli (birth chart), I give you complete clarity about relationships, career and the major transitions of life.</p>
+    <p>My special expertise lies in helping you make the right and important decisions through Kundli analysis, relationship compatibility and career guidance. My deep understanding of Dasha and Gochar (planetary transit) analysis ensures that you take every major decision at the right time, with full confidence and precision.</p>
+    <p>Having worked with thousands of people, I have helped them recognise their true potential and bring balance and wisdom into their lives. Come, let us together uncover the wisdom hidden in the stars and move you forward on the path to success!</p>
   </div>
-  <div class="btnrow" style="padding:14px 0 0"><a class="btn b-main js-wa" data-msg="appointment" href="#" target="_blank" rel="noopener"><span data-hi="📅 अपॉइंटमेंट बुक करें" data-en="📅 Book Appointment">📅 अपॉइंटमेंट बुक करें</span></a></div>
+  <div class="box hi" style="margin-top:12px">
+    <div class="bl">हिंदी</div>
+    <p>पिछले 40 सालों से मैं वैदिक ज्योतिष के गहरे ज्ञान का उपयोग कर रहा हूँ, ताकि आपको अपने जीवन के मकसद, आपकी खूबियों और आगे बढ़ने के मौकों को समझने में मदद कर सकूँ। आपकी कुंडली (जन्मपत्री) का बारीकी से विश्लेषण करके, मैं आपको रिश्तों, करियर और जीवन के बड़े पड़ावों के बारे में पूरी स्पष्टता देता हूँ।</p>
+    <p>मेरी खास विशेषज्ञता इसमें है कि मैं आपको कुंडली विश्लेषण, रिश्तों की अनुकूलता और करियर मार्गदर्शन के ज़रिए सही और महत्वपूर्ण फैसले लेने में सहायता करूँ। दशा और गोचर विश्लेषण में मेरी गहरी समझ यह पक्का करती है कि आप हर बड़ा निर्णय सही समय पर, पूरे आत्मविश्वास और सटीकता के साथ लें।</p>
+    <p>हज़ारों लोगों के साथ काम करते हुए, मैंने उन्हें उनकी सच्ची क्षमताओं को पहचानने और उनके जीवन में संतुलन और ज्ञान लाने में मदद की है। आइए, साथ मिलकर सितारों में छिपे ज्ञान को उजागर करें और आपको सफलता की राह पर आगे बढ़ाएँ!</p>
+  </div>
+  <div class="btnrow" style="padding:14px 0 0"><a class="btn b-main js-wa" data-msg="appointment" href="#" target="_blank" rel="noopener"><span>📅 Book Appointment</span></a></div>
 </section>
 
 <section id="services">
-  <h2 data-hi="सेवाएँ" data-en="Services">सेवाएँ</h2>
+  <h2>Services</h2>
   <div class="svc" id="svc"></div>
 </section>
 
 <section id="pay">
-  <h2 data-hi="भुगतान करें" data-en="Make a Payment">भुगतान करें</h2>
+  <h2>Make a Payment</h2>
   <div class="box pay">
-    <div data-hi="किसी भी UPI ऐप से स्कैन करें" data-en="Scan with any UPI app">किसी भी UPI ऐप से स्कैन करें</div>
+    <div>Scan with any UPI app</div>
     <img src="assets/upi-qr.png" alt="UPI QR code – Chaitanya Kaushik">
     <div><b>Mr CHAITANYA KAUSHIK</b></div>
-    <div class="upi" style="margin-top:8px"><span id="upiId">8744952806@pthdfc</span><button onclick="copyUpi()" data-hi="कॉपी" data-en="Copy">कॉपी</button></div>
-    <div class="btnrow" style="padding:14px 0 0"><a class="btn b-main" href="upi://pay?pa=8744952806@pthdfc&amp;pn=Mr%20CHAITANYA%20KAUSHIK&amp;cu=INR"><span data-hi="UPI ऐप से भुगतान करें" data-en="Pay via UPI App">UPI ऐप से भुगतान करें</span></a></div>
-    <div class="note" data-hi="भुगतान के बाद कृपया स्क्रीनशॉट व्हाट्सऐप पर भेजें।" data-en="After payment, please send the screenshot on WhatsApp.">भुगतान के बाद कृपया स्क्रीनशॉट व्हाट्सऐप पर भेजें।</div>
+    <div class="upi" style="margin-top:8px"><span id="upiId">8744952806@pthdfc</span><button onclick="copyUpi()">Copy</button></div>
+    <div class="btnrow" style="padding:14px 0 0"><a class="btn b-main" href="upi://pay?pa=8744952806@pthdfc&amp;pn=Mr%20CHAITANYA%20KAUSHIK&amp;cu=INR"><span>Pay via UPI App</span></a></div>
+    <div class="note">After payment, please send the screenshot on WhatsApp.</div>
   </div>
 </section>
 
 <section id="contact">
-  <h2 data-hi="संपर्क करें" data-en="Contact">संपर्क करें</h2>
+  <h2>Contact</h2>
   <div class="box contact">
-    <div class="row"><span class="ri"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span><div><a href="tel:+918744952806">+91 87449 52806</a><small data-hi="कॉल / व्हाट्सऐप" data-en="Call / WhatsApp">कॉल / व्हाट्सऐप</small></div></div>
-    <div class="row"><span class="ri"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span><div><a href="tel:+919138017565">+91 91380 17565</a><small data-hi="कॉल" data-en="Call">कॉल</small></div></div>
-    <div class="row"><span class="ri"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span><div><a href="tel:+919053617681">+91 90536 17681</a><small data-hi="कॉल" data-en="Call">कॉल</small></div></div>
-    <div class="row"><span class="ri"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg></span><div><a href="mailto:chaitanya.astrologer@gmail.com">chaitanya.astrologer@gmail.com</a><small data-hi="ईमेल" data-en="Email">ईमेल</small></div></div>
+    <div class="row"><span class="ri"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span><div><a href="tel:+918744952806">+91 87449 52806</a><small>Call / WhatsApp</small></div></div>
+    <div class="row"><span class="ri"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span><div><a href="tel:+919138017565">+91 91380 17565</a><small>Call</small></div></div>
+    <div class="row"><span class="ri"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span><div><a href="tel:+919053617681">+91 90536 17681</a><small>Call</small></div></div>
+    <div class="row"><span class="ri"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg></span><div><a href="mailto:chaitanya.astrologer@gmail.com">chaitanya.astrologer@gmail.com</a><small>Email</small></div></div>
   </div>
 </section>
 
 <section id="enquiry">
-  <h2 data-hi="पूछताछ भेजें" data-en="Send an Enquiry">पूछताछ भेजें</h2>
+  <h2>Send an Enquiry</h2>
   <div class="box">
     <form onsubmit="sendEnquiry(event)">
-      <input id="fName" required data-ph-hi="आपका नाम" data-ph-en="Your Name" placeholder="आपका नाम">
-      <input id="fPhone" type="tel" data-ph-hi="मोबाइल नंबर" data-ph-en="Mobile Number" placeholder="मोबाइल नंबर">
-      <input id="fDob" data-ph-hi="जन्म तिथि, समय व स्थान (वैकल्पिक)" data-ph-en="Date, time &amp; place of birth (optional)" placeholder="जन्म तिथि, समय व स्थान (वैकल्पिक)">
-      <textarea id="fMsg" rows="3" required data-ph-hi="आपका प्रश्न" data-ph-en="Your question" placeholder="आपका प्रश्न"></textarea>
-      <button class="btn b-main" type="submit"><span data-hi="व्हाट्सऐप पर भेजें" data-en="Send on WhatsApp">व्हाट्सऐप पर भेजें</span></button>
+      <input id="fName" required placeholder="Your Name">
+      <input id="fPhone" type="tel" placeholder="Mobile Number">
+      <input id="fDob" placeholder="Date, time &amp; place of birth (optional)">
+      <textarea id="fMsg" rows="3" required placeholder="Your question"></textarea>
+      <button class="btn b-main" type="submit"><span>Send on WhatsApp</span></button>
     </form>
   </div>
 </section>
 
 <footer>
-  <div><b data-hi="पं. चैतन्य कौशिक" data-en="Pt. Chaitanya Kaushik">पं. चैतन्य कौशिक</b></div>
-  <div data-hi="वैदिक ज्योतिष विशेषज्ञ एवं लाइफ कोच" data-en="Vedic Astrology Expert &amp; Life Coach">वैदिक ज्योतिष विशेषज्ञ एवं लाइफ कोच</div>
+  <div><b>Pt. Chaitanya Kaushik</b></div>
+  <div>Vedic Astrology Expert &amp; Life Coach</div>
   <div style="margin-top:8px;opacity:.8">© <span id="yr"></span></div>
 </footer>
 </div>
@@ -171,51 +170,25 @@ footer b{color:var(--gold)}
 
 <script>
 const WA='918744952806';
-const SERVICES=[
- ['🪐','कुंडली विश्लेषण','Kundli Analysis'],
- ['💍','विवाह मिलान (गुण मिलान)','Marriage Compatibility'],
- ['❤️','प्रेम एवं रिश्तों का समाधान','Love & Relationship Guidance'],
- ['💼','करियर एवं नौकरी मार्गदर्शन','Career & Job Guidance'],
- ['📈','व्यापार वृद्धि ज्योतिष','Business Growth Astrology'],
- ['💰','आर्थिक समस्या समाधान','Financial Problem Solution'],
- ['💎','रत्न परामर्श','Gemstone Consultation'],
- ['🏠','वास्तु शास्त्र परामर्श','Vastu Shastra Consultation'],
- ['⏳','दशा एवं गोचर विश्लेषण','Dasha & Transit Analysis'],
- ['🌿','स्वास्थ्य एवं जीवन मार्गदर्शन','Health & Life Guidance']];
-let LANG='hi';
-const T={
- hi:{general:'नमस्ते पंडित जी, मुझे ज्योतिष परामर्श चाहिए।',appointment:'नमस्ते पंडित जी, मैं अपॉइंटमेंट बुक करना चाहता/चाहती हूँ।',svc:s=>`नमस्ते पंडित जी, मुझे "${s}" के बारे में जानकारी चाहिए।`,enq:'पूछें',copied:'UPI ID कॉपी हो गई',linkCopied:'लिंक कॉपी हो गया',name:'नाम',phone:'मोबाइल',dob:'जन्म विवरण',q:'प्रश्न'},
- en:{general:'Namaste Pandit ji, I would like an astrology consultation.',appointment:'Namaste Pandit ji, I would like to book an appointment.',svc:s=>`Namaste Pandit ji, I would like to know about "${s}".`,enq:'Enquire',copied:'UPI ID copied',linkCopied:'Link copied',name:'Name',phone:'Mobile',dob:'Birth details',q:'Question'}};
+const SERVICES=[['🪐','Kundli Analysis'],['💍','Marriage Compatibility'],['❤️','Love & Relationship Guidance'],['💼','Career & Job Guidance'],['📈','Business Growth Astrology'],['💰','Financial Problem Solution'],['💎','Gemstone Consultation'],['🏠','Vastu Shastra Consultation'],['⏳','Dasha & Transit Analysis'],['🌿','Health & Life Guidance']];
+const MSG={general:'Namaste Pandit ji, I would like an astrology consultation.',appointment:'Namaste Pandit ji, I would like to book an appointment.'};
 const wa=m=>`https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
-function render(){
-  document.getElementById('svc').innerHTML=SERVICES.map(s=>{const n=LANG=='hi'?s[1]:s[2];
-    return `<div><span class="e">${s[0]}</span><b>${n}</b><a href="${wa(T[LANG].svc(n))}" target="_blank" rel="noopener">${T[LANG].enq}</a></div>`}).join('');
-  document.querySelectorAll('.js-wa').forEach(a=>a.href=wa(T[LANG][a.dataset.msg]));
-  document.getElementById('waTop').href=wa(T[LANG].general);
-}
-function setLang(l){
-  LANG=l; document.documentElement.lang=l; document.body.className=l;
-  document.querySelectorAll('[data-'+l+']').forEach(e=>e.innerHTML=e.dataset[l]);
-  document.querySelectorAll('[data-ph-'+l+']').forEach(e=>e.placeholder=e.getAttribute('data-ph-'+l));
-  document.getElementById('bHi').classList.toggle('on',l=='hi'); document.getElementById('bEn').classList.toggle('on',l=='en');
-  try{localStorage.setItem('lang',l)}catch(e){}
-  render();
-}
+document.getElementById('svc').innerHTML=SERVICES.map(s=>`<div><span class="e">${s[0]}</span><b>${s[1]}</b><a href="${wa(`Namaste Pandit ji, I would like to know about "${s[1]}".`)}" target="_blank" rel="noopener">Enquire</a></div>`).join('');
+document.querySelectorAll('.js-wa').forEach(a=>a.href=wa(MSG[a.dataset.msg]));
+document.getElementById('waTop').href=wa(MSG.general);
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
-function copyUpi(){navigator.clipboard.writeText('8744952806@pthdfc').then(()=>toast(T[LANG].copied))}
+function copyUpi(){navigator.clipboard.writeText('8744952806@pthdfc').then(()=>toast('UPI ID copied'))}
 function shareCard(){
-  const d={title:'Pt. Chaitanya Kaushik – Vedic Astrologer',text:LANG=='hi'?'पं. चैतन्य कौशिक – वैदिक ज्योतिष विशेषज्ञ':'Pt. Chaitanya Kaushik – Vedic Astrology Expert',url:location.href};
-  if(navigator.share) navigator.share(d).catch(()=>{}); else navigator.clipboard.writeText(location.href).then(()=>toast(T[LANG].linkCopied));
+  const d={title:'Pt. Chaitanya Kaushik – Vedic Astrologer',text:'Pt. Chaitanya Kaushik – Vedic Astrology Expert & Life Coach',url:location.href};
+  if(navigator.share) navigator.share(d).catch(()=>{}); else navigator.clipboard.writeText(location.href).then(()=>toast('Link copied'));
 }
 function sendEnquiry(e){
-  e.preventDefault(); const t=T[LANG], v=id=>document.getElementById(id).value.trim();
-  let m=`${t.general}\n\n${t.name}: ${v('fName')}`; if(v('fPhone')) m+=`\n${t.phone}: ${v('fPhone')}`;
-  if(v('fDob')) m+=`\n${t.dob}: ${v('fDob')}`; m+=`\n${t.q}: ${v('fMsg')}`;
+  e.preventDefault(); const v=id=>document.getElementById(id).value.trim();
+  let m=`${MSG.general}\n\nName: ${v('fName')}`; if(v('fPhone')) m+=`\nMobile: ${v('fPhone')}`;
+  if(v('fDob')) m+=`\nBirth details: ${v('fDob')}`; m+=`\nQuestion: ${v('fMsg')}`;
   window.open(wa(m),'_blank');
 }
 document.getElementById('yr').textContent=new Date().getFullYear();
-let saved='hi'; try{saved=localStorage.getItem('lang')||'hi'}catch(e){}
-setLang(saved);
 </script>
 </body>
 </html>
