@@ -19,9 +19,9 @@ html{scroll-behavior:smooth}
 body{font-family:'Poppins','Noto Sans Devanagari',sans-serif;background:#f3e6d3;color:var(--ink);line-height:1.6}
 .card{max-width:520px;margin:0 auto;background:var(--cream);min-height:100vh;box-shadow:0 0 40px rgba(90,20,20,.18);overflow:hidden}
 /* hero */
-.hero{position:relative;background:radial-gradient(circle at 50% 0%,#b8452b 0%,var(--maroon) 45%,var(--maroon2) 100%);color:#fff;text-align:center;padding:0 20px 34px}
+.hero{position:relative;background:linear-gradient(180deg,#fff6d6 0%,#fbe7a6 55%,#f4d27a 100%);color:var(--ink);text-align:center;padding:0 20px 34px}
 .hero:before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='1.4' fill='%23f7d58a' opacity='.35'/%3E%3Ccircle cx='5' cy='12' r='.9' fill='%23fff' opacity='.3'/%3E%3C/svg%3E");pointer-events:none}
-.cover{height:210px;margin:0 -20px;background:linear-gradient(to bottom,rgba(122,31,31,0) 55%,var(--maroon) 100%),url(assets/logo-bg.jpg) center/cover no-repeat;position:relative}
+.cover{height:230px;margin:0 -20px;background:url(assets/logo.png) center 14px/200px 200px no-repeat,radial-gradient(circle at 50% 50%,#fffaf0 0%,#fbe7a6 75%);border-bottom:2px solid var(--gold);position:relative}
 .logo3d{width:140px;height:140px;margin:-70px auto 18px;perspective:700px;position:relative}
 .coin{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:spin3d 6s linear infinite}
 .coin img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;border:4px solid var(--gold);background:#fff;box-shadow:0 8px 22px rgba(0,0,0,.35);backface-visibility:hidden;-webkit-backface-visibility:hidden}
@@ -29,11 +29,16 @@ body{font-family:'Poppins','Noto Sans Devanagari',sans-serif;background:#f3e6d3;
 @keyframes spin3d{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}
 @media (prefers-reduced-motion:reduce){.coin{animation:none}}
 .photo{width:170px;height:170px;border-radius:50%;object-fit:cover;object-position:center 15%;border:5px solid var(--gold);box-shadow:0 0 0 6px rgba(231,181,69,.25),0 10px 25px rgba(0,0,0,.35);position:relative}
-.hero h1{font-family:'Yatra One','Noto Sans Devanagari',cursive;font-weight:400;font-size:30px;margin-top:16px;letter-spacing:.3px}
-.hero .role{color:var(--gold);font-weight:600;font-size:15px}
-.hero .tag{opacity:.9;font-size:13.5px;margin-top:4px}
+.hero h1{font-family:'Yatra One','Noto Sans Devanagari',cursive;font-weight:400;font-size:30px;color:var(--maroon);margin-top:16px;letter-spacing:.3px}
+.hero .role{color:var(--maroon2);font-weight:800;font-size:18px;line-height:1.35;margin-top:2px}
+.hero .role span{display:block;font-size:21px;color:#b8452b}
+.hero .tag{color:#5a3a22;font-size:13.5px;margin-top:6px}
+.expertise{list-style:none;display:inline-block;text-align:left;margin:14px auto 0;background:rgba(255,255,255,.55);border:1px solid rgba(184,69,43,.25);border-radius:14px;padding:12px 18px}
+.expertise li{position:relative;padding-left:20px;margin:5px 0;font-weight:700;font-size:15px;color:var(--maroon2);text-decoration:underline;text-decoration-color:var(--saffron);text-decoration-thickness:2px;text-underline-offset:3px}
+.expertise li:before{content:"✦";position:absolute;left:0;color:var(--saffron);text-decoration:none}
+.expertise-h{margin-top:14px;font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#8a5a2b}
 .badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
-.badges span{background:rgba(255,255,255,.13);border:1px solid rgba(231,181,69,.5);border-radius:20px;padding:3px 12px;font-size:12.5px}
+.badges span{background:var(--maroon);color:#fff;border:1px solid var(--maroon);border-radius:20px;padding:3px 12px;font-size:12.5px}
 /* actions */
 .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:18px 16px;background:#fff;margin:-18px 14px 0;position:relative;border-radius:16px;box-shadow:0 6px 20px rgba(90,20,20,.13)}
 .actions a{display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;color:var(--ink);font-size:12px;font-weight:500}
@@ -108,8 +113,16 @@ footer b{color:var(--gold)}
   <div class="logo3d" role="img" aria-label="Vedic Astrology Expert &amp; Life Coach logo"><div class="coin"><img src="assets/logo.png" alt=""><img class="back" src="assets/logo.png" alt=""></div></div>
   <img class="photo" src="assets/profile.jpg" alt="Pt. Chaitanya Kaushik">
   <h1>Pt. Chaitanya Kaushik</h1>
-  <div class="role">Vedic Astrology Expert &amp; Life Coach</div>
+  <div class="role">Vedic Astrology Expert &amp; Life Coach<span>&amp; Holistic Healing</span></div>
   <div class="tag">Kundli • Marriage Matching • Career Guidance</div>
+  <div class="expertise-h">Areas of Expertise</div>
+  <ul class="expertise">
+    <li>Manifestation</li>
+    <li>Relationship Advice</li>
+    <li>Black Magic</li>
+    <li>Disease Cure by Astrology</li>
+    <li>Health Coach</li>
+  </ul>
   <div class="badges">
     <span>45+ Years Experience</span>
     <span>Thousands Guided</span>
