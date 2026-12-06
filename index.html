@@ -56,10 +56,15 @@ h2{font-family:'Yatra One','Noto Sans Devanagari',cursive;font-weight:400;color:
 h2:after{content:"✦";display:block;color:var(--saffron);font-size:13px;margin-top:2px}
 .box{background:#fff;border-radius:14px;padding:18px;box-shadow:0 3px 12px rgba(90,20,20,.08);border-top:3px solid var(--gold)}
 .box p{margin-bottom:12px;color:#3d2a1e;font-size:15px}.box p:last-child{margin:0}
-.svc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.svc div{background:#fff;border-radius:12px;padding:14px 10px;text-align:center;box-shadow:0 3px 10px rgba(90,20,20,.08);display:flex;flex-direction:column;align-items:center;gap:6px}
-.svc .e{font-size:26px}.svc b{font-size:13.5px;line-height:1.35;color:var(--maroon2)}
-.svc a{margin-top:auto;font-size:12px;color:#fff;background:#25d366;text-decoration:none;padding:4px 10px;border-radius:14px;font-weight:600}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.svc>div{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px rgba(90,20,20,.1);display:flex;flex-direction:column;text-align:center}
+.svc .ph{position:relative;aspect-ratio:16/11;background:linear-gradient(135deg,#fbe7a6,#f2b56b)}
+.svc .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.svc .ph .e{position:absolute;inset:0;display:grid;place-items:center;font-size:34px}
+.svc .ph img+.e{display:none}
+.svc .bd{padding:10px 8px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;flex:1}
+.svc b{font-size:13.5px;line-height:1.35;color:var(--maroon2)}
+.svc a{margin-top:auto;font-size:12px;color:#fff;background:#25d366;text-decoration:none;padding:5px 14px;border-radius:14px;font-weight:600}
 .contact .row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px dashed #ead8c2}
 .contact .row:last-child{border:0}
 .contact .ri{width:38px;height:38px;border-radius:50%;background:#fbeee0;color:var(--maroon);display:grid;place-items:center;flex:none}
@@ -229,10 +234,10 @@ const REVIEWS = [{"name":"Priya Bansal","city":"Lucknow, India","service":"Kundl
 </script>
 <script>
 const WA='918744952806';
-const SERVICES=[['🪐','Kundli Analysis'],['💍','Marriage Compatibility'],['❤️','Love & Relationship Guidance'],['💼','Career & Job Guidance'],['📈','Business Growth Astrology'],['💰','Financial Problem Solution'],['💎','Gemstone Consultation'],['🏠','Vastu Shastra Consultation'],['⏳','Dasha & Transit Analysis'],['🌿','Health & Life Guidance']];
+const SERVICES=[['🪐','Kundli Analysis','1729335511883-29eade10006b'],['💍','Marriage Compatibility','1587271636175-90d58cdad458'],['❤️','Love & Relationship Guidance','1506014299253-3725319c0f69'],['💼','Career & Job Guidance','1556761175-b413da4baf72'],['📈','Business Growth Astrology','1460925895917-afdab827c52f'],['💰','Financial Problem Solution','1565373679107-344d38dbf734'],['💎','Gemstone Consultation','1560427450-00fa9481f01e'],['🏠','Vastu Shastra Consultation','1787390629829-abb32b3025c5'],['⏳','Dasha & Transit Analysis','1711560217836-f42ac4a11a4f'],['🌿','Health & Life Guidance','1506126613408-eca07ce68773']];
 const MSG={general:'Namaste Pandit ji, I would like an astrology consultation.',appointment:'Namaste Pandit ji, I would like to book an appointment.'};
 const wa=m=>`https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
-document.getElementById('svc').innerHTML=SERVICES.map(s=>`<div><span class="e">${s[0]}</span><b>${s[1]}</b><a href="${wa(`Namaste Pandit ji, I would like to know about "${s[1]}".`)}" target="_blank" rel="noopener">Enquire</a></div>`).join('');
+document.getElementById('svc').innerHTML=SERVICES.map(s=>`<div><div class="ph"><img src="https://images.unsplash.com/photo-${s[2]}?w=480&h=330&fit=crop&auto=format&q=70" alt="${s[1]}" loading="lazy" onerror="this.remove()"><span class="e">${s[0]}</span></div><div class="bd"><b>${s[1]}</b><a href="${wa(`Namaste Pandit ji, I would like to know about "${s[1]}".`)}" target="_blank" rel="noopener">Enquire</a></div></div>`).join('');
 document.querySelectorAll('.js-wa').forEach(a=>a.href=wa(MSG[a.dataset.msg]));
 document.getElementById('waTop').href=wa(MSG.general);
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
