@@ -56,15 +56,14 @@ h2{font-family:'Yatra One','Noto Sans Devanagari',cursive;font-weight:400;color:
 h2:after{content:"✦";display:block;color:var(--saffron);font-size:13px;margin-top:2px}
 .box{background:#fff;border-radius:14px;padding:18px;box-shadow:0 3px 12px rgba(90,20,20,.08);border-top:3px solid var(--gold)}
 .box p{margin-bottom:12px;color:#3d2a1e;font-size:15px}.box p:last-child{margin:0}
-.svc{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.svc>div{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px rgba(90,20,20,.1);display:flex;flex-direction:column;text-align:center}
-.svc .ph{position:relative;aspect-ratio:16/11;background:linear-gradient(135deg,#fbe7a6,#f2b56b)}
+.svc{display:grid;grid-template-columns:1fr;gap:16px}
+.svc>div{background:#fff;border-radius:14px;padding:18px 16px 20px;box-shadow:0 3px 12px rgba(90,20,20,.1);display:flex;flex-direction:column;align-items:center;text-align:center}
+.svc b{order:-1;font-family:'Poppins',sans-serif;font-weight:600;font-size:21px;line-height:1.3;color:#1d1d1d;margin-bottom:14px}
+.svc .ph{position:relative;width:100%;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#fbe7a6,#f2b56b)}
 .svc .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.svc .ph .e{position:absolute;inset:0;display:grid;place-items:center;font-size:34px}
+.svc .ph .e{position:absolute;inset:0;display:grid;place-items:center;font-size:40px}
 .svc .ph img+.e{display:none}
-.svc .bd{padding:10px 8px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;flex:1}
-.svc b{font-size:13.5px;line-height:1.35;color:var(--maroon2)}
-.svc a{margin-top:auto;font-size:12px;color:#fff;background:#25d366;text-decoration:none;padding:5px 14px;border-radius:14px;font-weight:600}
+.svc a{margin-top:18px;width:80%;display:block;padding:12px;background:#4caf50;color:#fff;text-decoration:none;border-radius:6px;font-family:'Poppins',sans-serif;font-weight:500;font-size:16px;letter-spacing:.5px;text-transform:uppercase}
 .contact .row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px dashed #ead8c2}
 .contact .row:last-child{border:0}
 .contact .ri{width:38px;height:38px;border-radius:50%;background:#fbeee0;color:var(--maroon);display:grid;place-items:center;flex:none}
@@ -234,10 +233,10 @@ const REVIEWS = [{"name":"Priya Bansal","city":"Lucknow, India","service":"Kundl
 </script>
 <script>
 const WA='918744952806';
-const SERVICES=[['🪐','Kundli Analysis','assets/services/kundli.jpg'],['💍','Marriage Compatibility','assets/services/marriage.jpg'],['❤️','Love & Relationship Guidance','assets/services/love.jpg'],['💼','Career & Job Guidance','assets/services/career.jpg'],['📈','Business Growth Astrology','assets/services/business.jpg'],['💰','Financial Problem Solution','assets/services/finance.jpg'],['💎','Gemstone Consultation','https://images.unsplash.com/photo-1560427450-00fa9481f01e?w=480&h=330&fit=crop&auto=format&q=70'],['🏠','Vastu Shastra Consultation','assets/services/vastu.jpg'],['🕯️','Black Magic Removal / Protection','assets/services/blackmagic.jpg'],['⏳','Dasha & Transit Analysis','https://images.unsplash.com/photo-1711560217836-f42ac4a11a4f?w=480&h=330&fit=crop&auto=format&q=70'],['🌿','Health & Life Guidance','assets/services/health.jpg']];
+const SERVICES=[['🪐','Kundli Analysis (Janam Kundli Vishleshan)','assets/services/kundli.jpg'],['💍','Marriage Compatibility (Vivah Milan)','assets/services/marriage.jpg'],['❤️','Love & Relationship Guidance','assets/services/love.jpg'],['💼','Career & Job Guidance','assets/services/career.jpg'],['📈','Business Growth Astrology','assets/services/business.jpg'],['💰','Financial Problem Solution','assets/services/finance.jpg'],['💎','Gemstone Consultation','https://images.unsplash.com/photo-1560427450-00fa9481f01e?w=480&h=330&fit=crop&auto=format&q=70'],['🏠','Vastu Shastra Consultation','assets/services/vastu.jpg'],['🕯️','Black Magic Removal / Protection','assets/services/blackmagic.jpg'],['⏳','Dasha & Transit Analysis','https://images.unsplash.com/photo-1711560217836-f42ac4a11a4f?w=480&h=330&fit=crop&auto=format&q=70'],['🌿','Health & Life Guidance','assets/services/health.jpg']];
 const MSG={general:'Namaste Pandit ji, I would like an astrology consultation.',appointment:'Namaste Pandit ji, I would like to book an appointment.'};
 const wa=m=>`https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
-document.getElementById('svc').innerHTML=SERVICES.map(s=>`<div><div class="ph"><img src="${s[2]}" alt="${s[1]}" loading="lazy" onerror="this.remove()"><span class="e">${s[0]}</span></div><div class="bd"><b>${s[1]}</b><a href="${wa(`Namaste Pandit ji, I would like to know about "${s[1]}".`)}" target="_blank" rel="noopener">Enquire</a></div></div>`).join('');
+document.getElementById('svc').innerHTML=SERVICES.map(s=>`<div><b>${s[1]}</b><div class="ph"><img src="${s[2]}" alt="${s[1]}" loading="lazy" onerror="this.remove()"><span class="e">${s[0]}</span></div><a href="${wa(`Namaste Pandit ji, I would like to know about "${s[1]}".`)}" target="_blank" rel="noopener">Enquiry Now</a></div>`).join('');
 document.querySelectorAll('.js-wa').forEach(a=>a.href=wa(MSG[a.dataset.msg]));
 document.getElementById('waTop').href=wa(MSG.general);
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
