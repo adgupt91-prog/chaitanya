@@ -21,7 +21,8 @@ body{font-family:'Poppins','Noto Sans Devanagari',sans-serif;background:#f3e6d3;
 /* hero */
 .hero{position:relative;background:linear-gradient(180deg,#fff6d6 0%,#fbe7a6 55%,#f4d27a 100%);color:var(--ink);text-align:center;padding:0 20px 34px}
 .hero:before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='1.4' fill='%23f7d58a' opacity='.35'/%3E%3Ccircle cx='5' cy='12' r='.9' fill='%23fff' opacity='.3'/%3E%3C/svg%3E");pointer-events:none}
-.cover{height:230px;margin:0 -20px;background:url(assets/logo.png) center 14px/200px 200px no-repeat,radial-gradient(circle at 50% 50%,#fffaf0 0%,#fbe7a6 75%);border-bottom:2px solid var(--gold);position:relative}
+.cover{margin:0 -20px;background:#fff;border-bottom:3px solid var(--gold);line-height:0}
+.cover img{display:block;width:100%;height:auto}
 .logo3d{width:140px;height:140px;margin:-70px auto 18px;perspective:700px;position:relative}
 .coin{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:spin3d 6s linear infinite}
 .coin img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;border:4px solid var(--gold);background:#fff;box-shadow:0 8px 22px rgba(0,0,0,.35);backface-visibility:hidden;-webkit-backface-visibility:hidden}
@@ -109,7 +110,7 @@ footer b{color:var(--gold)}
 <div class="card">
 
 <header class="hero">
-  <div class="cover"></div>
+  <div class="cover"><img src="assets/cover.jpg" alt="Vedic Astrology Expert &amp; Life Coach"></div>
   <div class="logo3d" role="img" aria-label="Vedic Astrology Expert &amp; Life Coach logo"><div class="coin"><img src="assets/logo.png" alt=""><img class="back" src="assets/logo.png" alt=""></div></div>
   <img class="photo" src="assets/profile.jpg" alt="Pt. Chaitanya Kaushik">
   <h1>Pt. Chaitanya Kaushik</h1>
