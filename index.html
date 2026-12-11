@@ -285,7 +285,7 @@ function sendEnquiry(e){
 document.getElementById('yr').textContent=new Date().getFullYear();
 
 /* reviews */
-const REVIEW_API=''; // Google Apps Script web app URL
+const REVIEW_API='https://script.google.com/macros/s/AKfycbwJpqjgsfGjt-F-TqBmKoUdxqc3lwEx6P3wgckhlk7XZGQqrV7zFFfblqjtdx_wQE0xcA/exec'; // Google Apps Script web app URL
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const starStr=n=>'★'.repeat(n)+'☆'.repeat(5-n);
 let REVIEWS=[],revShown=10;
