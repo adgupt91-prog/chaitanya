@@ -244,10 +244,8 @@ footer b{color:var(--gold)}
     <form id="rvForm" onsubmit="sendReview(event)">
       <div class="star-pick" id="starPick" role="radiogroup" aria-label="Your rating"></div>
       <input id="rName" required maxlength="60" placeholder="Your Name">
-      <input id="rCountry" required maxlength="60" list="countryList" value="India" placeholder="Your Country" autocomplete="country-name">
-<datalist id="countryList"><option value="India"><option value="United States"><option value="Canada"><option value="United Kingdom"><option value="Australia"><option value="New Zealand"><option value="United Arab Emirates"><option value="Saudi Arabia"><option value="Qatar"><option value="Kuwait"><option value="Oman"><option value="Bahrain"><option value="Singapore"><option value="Malaysia"><option value="Nepal"><option value="Bangladesh"><option value="Sri Lanka"><option value="Germany"><option value="France"><option value="Netherlands"><option value="Ireland"><option value="Italy"><option value="South Africa"><option value="Mauritius"><option value="Fiji"><option value="Hong Kong"><option value="Japan"><option value="Thailand"><option value="Indonesia"></datalist>
-      <input id="rState" required maxlength="60" list="stateList" placeholder="Your State" autocomplete="address-level1">
-<datalist id="stateList"><option value="Andhra Pradesh"><option value="Arunachal Pradesh"><option value="Assam"><option value="Bihar"><option value="Chhattisgarh"><option value="Goa"><option value="Gujarat"><option value="Haryana"><option value="Himachal Pradesh"><option value="Jharkhand"><option value="Karnataka"><option value="Kerala"><option value="Madhya Pradesh"><option value="Maharashtra"><option value="Manipur"><option value="Meghalaya"><option value="Mizoram"><option value="Nagaland"><option value="Odisha"><option value="Punjab"><option value="Rajasthan"><option value="Sikkim"><option value="Tamil Nadu"><option value="Telangana"><option value="Tripura"><option value="Uttar Pradesh"><option value="Uttarakhand"><option value="West Bengal"><option value="Andaman and Nicobar Islands"><option value="Chandigarh"><option value="Dadra and Nagar Haveli and Daman and Diu"><option value="Delhi"><option value="Jammu and Kashmir"><option value="Ladakh"><option value="Lakshadweep"><option value="Puducherry"></datalist>
+      <input id="rCountry" required maxlength="60" placeholder="Your Country" autocomplete="off">
+      <input id="rState" required maxlength="60" placeholder="Your State" autocomplete="off">
       <textarea id="rMsg" rows="3" required maxlength="1000" placeholder="Write your review"></textarea>
       <input id="rWeb" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn b-main" id="rBtn" type="submit"><span>Post Review</span></button>
@@ -324,7 +322,7 @@ function sendReview(e){e.preventDefault();
   .then(r=>r.json()).then(d=>{
    if(!d.ok)throw new Error(d.error||'Failed');
    REVIEWS.unshift({name:data.name,state:data.state,country:data.country,review:data.review,rating:rStars,date:new Date().toISOString()});
-   revRender();document.getElementById('rvForm').reset();document.getElementById('rCountry').value='India';rStars=5;paintStars();
+   revRender();document.getElementById('rvForm').reset();rStars=5;paintStars();
    toast('Thank you! Your review is now live.');document.getElementById('reviews').scrollIntoView({behavior:'smooth'});})
   .catch(err=>toast(err.message&&err.message!=='Failed to fetch'?err.message:'Could not post review. Please try again.'))
   .finally(()=>{btn.disabled=false;btn.querySelector('span').textContent='Post Review'});}
