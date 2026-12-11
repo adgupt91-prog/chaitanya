@@ -106,11 +106,29 @@ footer b{color:var(--gold)}
 .bl{display:inline-block;background:var(--maroon);color:#fff;font-size:12px;font-weight:600;border-radius:12px;padding:2px 10px;margin-bottom:10px}
 .box.hi{font-family:'Noto Sans Devanagari','Poppins',sans-serif}
 
-/* leave a review */
+/* reviews */
+.rv-sum{text-align:center;margin-bottom:14px}
+.rv-avg{font-size:30px;font-weight:700;color:var(--maroon2)}
+.rv-sum .stars{margin:0;font-size:18px}
+.rv-sum small{display:block;color:var(--muted);font-size:13px}
+.rev-grid{display:grid;gap:12px}
+.rev-card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 3px 12px rgba(90,20,20,.08);border-top:3px solid var(--gold)}
+.rev-head{display:flex;align-items:center;gap:11px}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--maroon);color:var(--gold);display:grid;place-items:center;font-weight:700;font-size:17px;flex:none}
+.rev-who{min-width:0}
+.rev-who b{font-size:14.5px;color:var(--maroon2);display:block;line-height:1.3;overflow-wrap:anywhere}
+.rev-who small{color:var(--muted);font-size:12px}
+.stars{color:var(--gold);font-size:13px;letter-spacing:2px;margin-left:auto;flex:none;white-space:nowrap}
+.rev-text{font-size:14px;color:#3d2a1e;margin-top:9px;overflow-wrap:anywhere}
+.rev-date{font-size:11.5px;color:var(--muted);margin-top:8px}
+.rev-more{display:block;margin:16px auto 0;background:#fff;color:var(--maroon);border:1.5px solid var(--maroon);border-radius:12px;padding:10px 24px;font:600 14px inherit;font-family:inherit;cursor:pointer}
+.rev-more:hover{background:var(--maroon);color:#fff}
+.rv-empty{text-align:center;color:var(--muted);font-size:14px;padding:10px 0}
 .star-pick{display:flex;gap:6px;justify-content:center;font-size:30px;line-height:1}
 .star-pick button{border:0;background:none;cursor:pointer;color:#e6d3bd;padding:0 2px;font-size:inherit}
 .star-pick button.on{color:var(--gold)}
 .rv-intro{text-align:center;font-size:14px;color:var(--muted);margin-bottom:12px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 </style>
 </head>
 <body>
@@ -213,16 +231,23 @@ footer b{color:var(--gold)}
 
 
 <section id="reviews">
-  <h2>Leave a Review</h2>
+  <h2>Client Reviews</h2>
+  <div class="rv-sum" id="rvSum"></div>
+  <div class="rev-grid" id="revGrid"><div class="rv-empty">Loading reviews…</div></div>
+  <button class="rev-more" id="revMore" type="button" style="display:none">Load more reviews</button>
+</section>
+
+<section id="write-review">
+  <h2>Write a Review</h2>
   <div class="box">
-    <div class="rv-intro">Had a consultation with Panditji? Please share your experience. Your feedback helps others.</div>
-    <form onsubmit="sendReview(event)">
+    <div class="rv-intro">Had a consultation with Panditji? Please share your experience.</div>
+    <form id="rvForm" onsubmit="sendReview(event)">
       <div class="star-pick" id="starPick" role="radiogroup" aria-label="Your rating"></div>
-      <input id="rName" required placeholder="Your Name">
-      <input id="rCity" placeholder="Your City (optional)">
-      <textarea id="rMsg" rows="3" required placeholder="Write your review"></textarea>
-      <button class="btn b-main" type="submit"><span>Send Review on WhatsApp</span></button>
-      <a class="btn" id="gReview" href="#" target="_blank" rel="noopener" style="display:none"><span>Review on Google</span></a>
+      <input id="rName" required maxlength="60" placeholder="Your Name">
+      <input id="rCity" maxlength="60" placeholder="Your City (optional)">
+      <textarea id="rMsg" rows="3" required maxlength="1000" placeholder="Write your review"></textarea>
+      <input id="rWeb" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn b-main" id="rBtn" type="submit"><span>Post Review</span></button>
     </form>
   </div>
 </section>
@@ -259,8 +284,28 @@ function sendEnquiry(e){
 }
 document.getElementById('yr').textContent=new Date().getFullYear();
 
-/* leave a review */
-const GOOGLE_REVIEW_URL=''; // paste Google review link here to show the "Review on Google" button
+/* reviews */
+const REVIEW_API=''; // Google Apps Script web app URL
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const starStr=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+let REVIEWS=[],revShown=10;
+function revCard(r){
+ const ini=esc(r.name.trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase());
+ const dt=new Date(r.date);const d=isNaN(dt)?'':dt.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+ return `<div class="rev-card"><div class="rev-head"><span class="avatar">${ini}</span><div class="rev-who"><b>${esc(r.name)}</b>${r.city?`<small>${esc(r.city)}</small>`:''}</div><span class="stars" title="${r.rating} out of 5">${starStr(r.rating)}</span></div><div class="rev-text">${esc(r.review)}</div>${d?`<div class="rev-date">${d}</div>`:''}</div>`;}
+function revRender(){
+ const g=document.getElementById('revGrid'),sum=document.getElementById('rvSum');
+ if(!REVIEWS.length){g.innerHTML='<div class="rv-empty">No reviews yet. Be the first to share your experience!</div>';sum.innerHTML='';document.getElementById('revMore').style.display='none';return}
+ const avg=REVIEWS.reduce((a,r)=>a+r.rating,0)/REVIEWS.length;
+ sum.innerHTML=`<div class="rv-avg">${avg.toFixed(1)}</div><span class="stars">${starStr(Math.round(avg))}</span><small>Based on ${REVIEWS.length} review${REVIEWS.length>1?'s':''}</small>`;
+ g.innerHTML=REVIEWS.slice(0,revShown).map(revCard).join('');
+ document.getElementById('revMore').style.display=revShown<REVIEWS.length?'block':'none';}
+document.getElementById('revMore').onclick=()=>{revShown+=10;revRender()};
+function loadReviews(){
+ if(!REVIEW_API){REVIEWS=[];revRender();return}
+ fetch(REVIEW_API).then(r=>r.json()).then(d=>{REVIEWS=(d.reviews||[]).map(r=>({...r,rating:Math.min(5,Math.max(1,+r.rating||5))}));revRender()})
+  .catch(()=>{document.getElementById('revGrid').innerHTML='<div class="rv-empty">Could not load reviews. Please refresh the page.</div>'});}
+loadReviews();
 let rStars=5;
 const sp=document.getElementById('starPick');
 for(let i=1;i<=5;i++){const b=document.createElement('button');b.type='button';b.textContent='★';b.setAttribute('aria-label',i+' star'+(i>1?'s':''));b.onclick=()=>{rStars=i;paintStars()};sp.appendChild(b)}
@@ -268,10 +313,18 @@ function paintStars(){[...sp.children].forEach((b,i)=>b.classList.toggle('on',i<
 paintStars();
 function sendReview(e){e.preventDefault();
  const g=id=>document.getElementById(id).value.trim();
- let m=`Review for Pt. Chaitanya Kaushik\n\nRating: ${'★'.repeat(rStars)}${'☆'.repeat(5-rStars)} (${rStars}/5)\nName: ${g('rName')}`;
- if(g('rCity')) m+=`\nCity: ${g('rCity')}`; m+=`\nReview: ${g('rMsg')}`;
- window.open(wa(m),'_blank');}
-if(GOOGLE_REVIEW_URL){const gr=document.getElementById('gReview');gr.href=GOOGLE_REVIEW_URL;gr.style.display='flex'}
+ const data={name:g('rName'),city:g('rCity'),review:g('rMsg'),rating:rStars,website:g('rWeb')};
+ if(data.name.length<2||data.review.length<5){toast('Please enter your name and review');return}
+ if(!REVIEW_API){toast('Reviews are not open yet');return}
+ const btn=document.getElementById('rBtn');btn.disabled=true;btn.querySelector('span').textContent='Posting…';
+ fetch(REVIEW_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})
+  .then(r=>r.json()).then(d=>{
+   if(!d.ok)throw new Error(d.error||'Failed');
+   REVIEWS.unshift({name:data.name,city:data.city,review:data.review,rating:rStars,date:new Date().toISOString()});
+   revRender();document.getElementById('rvForm').reset();rStars=5;paintStars();
+   toast('Thank you! Your review is now live.');document.getElementById('reviews').scrollIntoView({behavior:'smooth'});})
+  .catch(err=>toast(err.message&&err.message!=='Failed to fetch'?err.message:'Could not post review. Please try again.'))
+  .finally(()=>{btn.disabled=false;btn.querySelector('span').textContent='Post Review'});}
 
 </script>
 </body>
