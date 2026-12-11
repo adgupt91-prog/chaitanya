@@ -244,6 +244,8 @@ footer b{color:var(--gold)}
     <form id="rvForm" onsubmit="sendReview(event)">
       <div class="star-pick" id="starPick" role="radiogroup" aria-label="Your rating"></div>
       <input id="rName" required maxlength="60" placeholder="Your Name">
+      <input id="rState" required maxlength="60" list="stateList" placeholder="Your State" autocomplete="address-level1">
+<datalist id="stateList"><option value="Andhra Pradesh"><option value="Arunachal Pradesh"><option value="Assam"><option value="Bihar"><option value="Chhattisgarh"><option value="Goa"><option value="Gujarat"><option value="Haryana"><option value="Himachal Pradesh"><option value="Jharkhand"><option value="Karnataka"><option value="Kerala"><option value="Madhya Pradesh"><option value="Maharashtra"><option value="Manipur"><option value="Meghalaya"><option value="Mizoram"><option value="Nagaland"><option value="Odisha"><option value="Punjab"><option value="Rajasthan"><option value="Sikkim"><option value="Tamil Nadu"><option value="Telangana"><option value="Tripura"><option value="Uttar Pradesh"><option value="Uttarakhand"><option value="West Bengal"><option value="Andaman and Nicobar Islands"><option value="Chandigarh"><option value="Dadra and Nagar Haveli and Daman and Diu"><option value="Delhi"><option value="Jammu and Kashmir"><option value="Ladakh"><option value="Lakshadweep"><option value="Puducherry"></datalist>
       <input id="rCity" maxlength="60" placeholder="Your City (optional)">
       <textarea id="rMsg" rows="3" required maxlength="1000" placeholder="Write your review"></textarea>
       <input id="rWeb" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -292,7 +294,7 @@ let REVIEWS=[],revShown=10;
 function revCard(r){
  const ini=esc(r.name.trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase());
  const dt=new Date(r.date);const d=isNaN(dt)?'':dt.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
- return `<div class="rev-card"><div class="rev-head"><span class="avatar">${ini}</span><div class="rev-who"><b>${esc(r.name)}</b>${r.city?`<small>${esc(r.city)}</small>`:''}</div><span class="stars" title="${r.rating} out of 5">${starStr(r.rating)}</span></div><div class="rev-text">${esc(r.review)}</div>${d?`<div class="rev-date">${d}</div>`:''}</div>`;}
+ return `<div class="rev-card"><div class="rev-head"><span class="avatar">${ini}</span><div class="rev-who"><b>${esc(r.name)}</b>${(r.city||r.state)?`<small>${esc([r.city,r.state].filter(Boolean).join(', '))}</small>`:''}</div><span class="stars" title="${r.rating} out of 5">${starStr(r.rating)}</span></div><div class="rev-text">${esc(r.review)}</div>${d?`<div class="rev-date">${d}</div>`:''}</div>`;}
 function revRender(){
  const g=document.getElementById('revGrid'),sum=document.getElementById('rvSum');
  if(!REVIEWS.length){g.innerHTML='<div class="rv-empty">No reviews yet. Be the first to share your experience!</div>';sum.innerHTML='';document.getElementById('revMore').style.display='none';return}
@@ -313,14 +315,14 @@ function paintStars(){[...sp.children].forEach((b,i)=>b.classList.toggle('on',i<
 paintStars();
 function sendReview(e){e.preventDefault();
  const g=id=>document.getElementById(id).value.trim();
- const data={name:g('rName'),city:g('rCity'),review:g('rMsg'),rating:rStars,website:g('rWeb')};
- if(data.name.length<2||data.review.length<5){toast('Please enter your name and review');return}
+ const data={name:g('rName'),state:g('rState'),city:g('rCity'),review:g('rMsg'),rating:rStars,website:g('rWeb')};
+ if(data.name.length<2||data.state.length<2||data.review.length<5){toast('Please enter your name, state and review');return}
  if(!REVIEW_API){toast('Reviews are not open yet');return}
  const btn=document.getElementById('rBtn');btn.disabled=true;btn.querySelector('span').textContent='Posting…';
  fetch(REVIEW_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})
   .then(r=>r.json()).then(d=>{
    if(!d.ok)throw new Error(d.error||'Failed');
-   REVIEWS.unshift({name:data.name,city:data.city,review:data.review,rating:rStars,date:new Date().toISOString()});
+   REVIEWS.unshift({name:data.name,state:data.state,city:data.city,review:data.review,rating:rStars,date:new Date().toISOString()});
    revRender();document.getElementById('rvForm').reset();rStars=5;paintStars();
    toast('Thank you! Your review is now live.');document.getElementById('reviews').scrollIntoView({behavior:'smooth'});})
   .catch(err=>toast(err.message&&err.message!=='Failed to fetch'?err.message:'Could not post review. Please try again.'))

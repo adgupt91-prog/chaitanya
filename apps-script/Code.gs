@@ -1,6 +1,6 @@
 /**
  * Reviews backend for chaitanya-astrologer.vercel.app
- * Sheet columns: Date | Name | City | Rating | Review | Show
+ * Sheet columns: Date | Name | City | Rating | Review | Show | State
  * To hide a review from the website, untick its "Show" checkbox.
  */
 const SHEET_NAME = 'Reviews';
@@ -10,10 +10,11 @@ function sheet_() {
   let sh = ss.getSheetByName(SHEET_NAME);
   if (!sh) {
     sh = ss.insertSheet(SHEET_NAME);
-    sh.appendRow(['Date', 'Name', 'City', 'Rating', 'Review', 'Show']);
+    sh.appendRow(['Date', 'Name', 'City', 'Rating', 'Review', 'Show', 'State']);
     sh.setFrozenRows(1);
-    sh.getRange('A1:F1').setFontWeight('bold');
+    sh.getRange('A1:G1').setFontWeight('bold');
   }
+  if (sh.getRange(1, 7).getValue() !== 'State') sh.getRange(1, 7).setValue('State').setFontWeight('bold');
   return sh;
 }
 
@@ -37,7 +38,8 @@ function doGet() {
       name: String(r[1]).replace(/^'/, ''),
       city: String(r[2]).replace(/^'/, ''),
       rating: Number(r[3]) || 5,
-      review: String(r[4]).replace(/^'/, '')
+      review: String(r[4]).replace(/^'/, ''),
+      state: String(r[6] || '').replace(/^'/, '')
     }))
     .reverse();
   return json_({ ok: true, reviews: reviews });
@@ -47,15 +49,15 @@ function doPost(e) {
   let d;
   try { d = JSON.parse(e.postData.contents); } catch (err) { return json_({ ok: false, error: 'Bad request' }); }
   if (d.website) return json_({ ok: true });            // spam-bot trap
-  const name = clean_(d.name, 60), city = clean_(d.city, 60), review = clean_(d.review, 1000);
+  const name = clean_(d.name, 60), state = clean_(d.state, 60), city = clean_(d.city, 60), review = clean_(d.review, 1000);
   const rating = Math.min(5, Math.max(1, parseInt(d.rating, 10) || 0));
-  if (name.length < 2 || review.length < 5 || !rating) return json_({ ok: false, error: 'Please fill your name and review' });
+  if (name.length < 2 || state.length < 2 || review.length < 5 || !rating) return json_({ ok: false, error: 'Please fill your name, state and review' });
 
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
     const sh = sheet_();
-    sh.appendRow([new Date(), name, city, rating, review, true]);
+    sh.appendRow([new Date(), name, city, rating, review, true, state]);
     sh.getRange(sh.getLastRow(), 6).insertCheckboxes().setValue(true);
   } finally { lock.releaseLock(); }
   return json_({ ok: true });
