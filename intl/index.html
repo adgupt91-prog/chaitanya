@@ -89,6 +89,13 @@ section{padding:92px 0;position:relative}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.portrait .ring2{animation:none}}
 .portrait img{width:min(380px,78vw);aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:center 15%;border:3px solid var(--gold);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.portrait{margin-top:78px}
+.logo3d{position:absolute;top:-78px;left:50%;width:130px;height:130px;margin-left:-65px;perspective:700px;z-index:3}
+.coin{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:spin3d 6s linear infinite}
+.coin img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;border:3px solid var(--gold);background:#fff;box-shadow:0 10px 26px rgba(0,0,0,.45);backface-visibility:hidden;-webkit-backface-visibility:hidden;object-fit:cover}
+.coin img.back{transform:rotateY(180deg)}
+@keyframes spin3d{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}
+@media (prefers-reduced-motion:reduce){.coin{animation:none}}
 .portrait .badge{position:absolute;bottom:14px;left:-10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:0 12px 30px rgba(0,0,0,.4)}
 .portrait .badge b{font-family:'Cormorant Garamond',serif;font-size:34px;color:var(--gold2);line-height:1;display:block}
 .portrait .badge small{color:var(--muted);font-size:12.5px}
@@ -101,8 +108,7 @@ section{padding:92px 0;position:relative}
 .stats small{color:var(--muted);font-size:13.5px}
 
 /* about */
-.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
-.about .pic{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#fff}
+.about{max-width:780px;margin:0 auto}
 .about p{color:var(--muted);margin-bottom:16px;font-size:16.5px}
 .about p i{color:var(--gold2)}
 .sign{font-family:'Cormorant Garamond',serif;font-size:26px;font-style:italic;color:var(--gold2);margin-top:8px}
@@ -203,7 +209,7 @@ footer a{color:var(--muted)}
 
 /* responsive */
 @media (max-width:960px){
-  .hero .wrap,.about{grid-template-columns:1fr}
+  .hero .wrap{grid-template-columns:1fr}
   .portrait{order:-1}
   .steps{grid-template-columns:1fr 1fr}
   .two{grid-template-columns:1fr}
@@ -258,6 +264,7 @@ footer a{color:var(--muted)}
     </div>
     <div class="portrait">
       <div class="ring2"></div><div class="ring"></div>
+      <div class="logo3d" role="img" aria-label="Vedic Astrology Expert &amp; Life Coach logo"><div class="coin"><img src="/assets/logo.png" alt=""><img class="back" src="/assets/logo.png" alt=""></div></div>
       <img src="/assets/profile.jpg" alt="Pt. Chaitanya Kaushik, Vedic astrologer">
       <div class="badge"><b>45+</b><small>Years guiding clients</small></div>
     </div>
@@ -275,7 +282,6 @@ footer a{color:var(--muted)}
 
 <section id="about">
   <div class="wrap about">
-    <div class="pic reveal"><img src="/assets/cover.jpg" alt="Vedic Astrology Expert &amp; Life Coach"></div>
     <div class="reveal">
       <div class="eyebrow">About</div>
       <h2 class="title">Ancient wisdom, practical guidance</h2>
