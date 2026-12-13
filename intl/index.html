@@ -214,8 +214,8 @@ footer a{color:var(--muted)}
 
 /* responsive */
 @media (max-width:960px){
-  .hero .wrap{grid-template-columns:1fr}
-  .portrait{order:-1}
+  .hero .wrap{grid-template-columns:1fr;gap:40px}
+  .hero-visual{order:-1}
   .steps{grid-template-columns:1fr 1fr}
   .two{grid-template-columns:1fr}
 }
@@ -231,6 +231,16 @@ footer a{color:var(--muted)}
   .formbox{padding:24px 18px}
   .hero{padding-top:40px}
   .portrait .badge{left:0}
+  .hero-visual{gap:58px}
+  .logo3d{width:min(300px,66vw)}
+  .portrait img{width:min(300px,66vw)}
+  .portrait .ring{inset:-14px}
+  .portrait .ring2{inset:-28px}
+  .portrait .badge{bottom:4px;padding:9px 13px}
+  .portrait .badge b{font-size:28px}
+  .expertise-box{width:min(380px,90vw);margin-top:-8px;padding:18px 20px}
+  .expertise-box h3{font-size:25px}
+  .expertise-box li{font-size:15.5px;margin:7px 0}
 }
 </style>
 </head>
