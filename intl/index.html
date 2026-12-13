@@ -89,10 +89,10 @@ section{padding:92px 0;position:relative}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.portrait .ring2{animation:none}}
 .portrait img{width:min(380px,78vw);aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:center 15%;border:3px solid var(--gold);box-shadow:0 30px 80px rgba(0,0,0,.5)}
-.portrait{margin-top:78px}
-.logo3d{position:absolute;top:-78px;left:50%;width:130px;height:130px;margin-left:-65px;perspective:700px;z-index:3}
+.hero-visual{justify-self:center;display:flex;flex-direction:column;align-items:center;gap:76px}
+.logo3d{position:relative;width:min(380px,78vw);aspect-ratio:1;perspective:1400px}
 .coin{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:spin3d 6s linear infinite}
-.coin img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;border:3px solid var(--gold);background:#fff;box-shadow:0 10px 26px rgba(0,0,0,.45);backface-visibility:hidden;-webkit-backface-visibility:hidden;object-fit:cover}
+.coin img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;border:3px solid var(--gold);background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.5);backface-visibility:hidden;-webkit-backface-visibility:hidden;object-fit:cover}
 .coin img.back{transform:rotateY(180deg)}
 @keyframes spin3d{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}
 @media (prefers-reduced-motion:reduce){.coin{animation:none}}
@@ -262,11 +262,13 @@ footer a{color:var(--muted)}
         <span><svg viewBox="0 0 24 24"><path d="M12 17.3 18.2 21l-1.6-7L22 9.2l-7.2-.6L12 2 9.2 8.6 2 9.2 7.5 14l-1.7 7z"/></svg>45+ years of practice</span>
       </div>
     </div>
+    <div class="hero-visual">
+    <div class="logo3d" role="img" aria-label="Vedic Astrology Expert &amp; Life Coach logo"><div class="coin"><img src="/assets/logo.png" alt=""><img class="back" src="/assets/logo.png" alt=""></div></div>
     <div class="portrait">
       <div class="ring2"></div><div class="ring"></div>
-      <div class="logo3d" role="img" aria-label="Vedic Astrology Expert &amp; Life Coach logo"><div class="coin"><img src="/assets/logo.png" alt=""><img class="back" src="/assets/logo.png" alt=""></div></div>
       <img src="/assets/profile.jpg" alt="Pt. Chaitanya Kaushik, Vedic astrologer">
       <div class="badge"><b>45+</b><small>Years guiding clients</small></div>
+    </div>
     </div>
   </div>
 </header>
